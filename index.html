@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Service Status Dashboard</h1>
+    <p>IT Operations · Demo Environment</p>
+    <span class="release">Release v1</span>
+</header>
+
+<div class="cards">
+    <div class="card operational-card">
+        <h2>1</h2>
+        <p>Operational</p>
+    </div>
+
+    <div class="card degraded-card">
+        <h2>1</h2>
+        <p>Degraded</p>
+    </div>
+
+    <div class="card outage-card">
+        <h2>1</h2>
+        <p>Outage</p>
+    </div>
+</div>
+
+<section class="summary">
+    <h2>Some services are affected</h2>
+    <p>✅ 1 Operational | ⚠️ 1 Degraded | ❌ 1 Outage</p>
+</section>
+
+<section>
+    <label for="statusFilter">Filter Status:</label>
+    <select id="statusFilter">
+        <option value="all">All statuses</option>
+        <option value="Operational">Operational</option>
+        <option value="Degraded">Degraded</option>
+        <option value="Outage">Outage</option>
+    </select>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody id="serviceTable"></tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Report an Incident</h2>
+
+    <form id="incident-form">
+        <label>Service</label>
+        <select id="service">
+            <option value="">Select a service</option>
+            <option>Employee Portal</option>
+            <option>Payments API</option>
+            <option>Notification Service</option>
+        </select>
+
+        <label>Incident Summary</label>
+        <textarea id="summary" rows="4"></textarea>
+
+        <button type="submit">Submit Demo Report</button>
+
+        <p id="message"></p>
+    </form>
+</section>
+
+<script src="app.js"></script>
+
+</body>
+</html>
